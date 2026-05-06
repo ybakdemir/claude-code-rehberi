@@ -32,25 +32,42 @@ const breadcrumbMap: Record<string, string[]> = {
   '/araclar/notlar': ['Araçlar', 'Notlarım'],
 }
 
-export default function Topbar() {
+interface TopbarProps {
+  onMenuClick?: () => void
+}
+
+export default function Topbar({ onMenuClick }: TopbarProps) {
   const { theme, toggle } = useTheme()
   const { pathname } = useLocation()
   const crumbs = breadcrumbMap[pathname] ?? ['—']
 
   return (
-    <header className="h-12 border-b border-gray-200 dark:border-border-subtle bg-white dark:bg-surface-1 flex items-center justify-between px-6 shrink-0">
-      <nav className="flex items-center gap-2 text-sm text-gray-400 dark:text-ink-faint font-mono">
-        {crumbs.map((crumb, i) => (
-          <span key={crumb} className="flex items-center gap-2">
-            {i > 0 && <span className="text-gray-300 dark:text-surface-4">/</span>}
-            <span className={i === crumbs.length - 1 ? 'text-gray-900 dark:text-ink-bright font-medium' : ''}>
-              {crumb}
-            </span>
-          </span>
-        ))}
-      </nav>
+    <header className="h-12 border-b border-gray-200 dark:border-border-subtle bg-white dark:bg-surface-1 flex items-center justify-between px-4 md:px-6 shrink-0">
+      <div className="flex items-center gap-3 min-w-0">
+        {/* Hamburger — sadece mobilde */}
+        <button
+          onClick={onMenuClick}
+          aria-label="Menüyü aç"
+          className="md:hidden w-8 h-8 rounded-md flex items-center justify-center text-gray-400 dark:text-ink-faint hover:bg-gray-100 dark:hover:bg-surface-3 shrink-0"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
 
-      <div className="flex items-center gap-1">
+        <nav className="flex items-center gap-2 text-sm text-gray-400 dark:text-ink-faint font-mono truncate">
+          {crumbs.map((crumb, i) => (
+            <span key={crumb} className="flex items-center gap-2 shrink-0">
+              {i > 0 && <span className="text-gray-300 dark:text-surface-4">/</span>}
+              <span className={i === crumbs.length - 1 ? 'text-gray-900 dark:text-ink-bright font-medium truncate' : ''}>
+                {crumb}
+              </span>
+            </span>
+          ))}
+        </nav>
+      </div>
+
+      <div className="flex items-center gap-1 shrink-0">
         <button
           onClick={exportHtml}
           aria-label="HTML olarak dışa aktar"

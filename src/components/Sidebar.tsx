@@ -12,6 +12,11 @@ interface NavSection {
   items: NavItem[]
 }
 
+interface SidebarProps {
+  open?: boolean
+  onClose?: () => void
+}
+
 const sections: NavSection[] = [
   {
     title: 'Başlangıç',
@@ -94,7 +99,7 @@ const sections: NavSection[] = [
 
 const totalPages = sections.flatMap(s => s.items).length
 
-export default function Sidebar() {
+export default function Sidebar({ open = false, onClose }: SidebarProps) {
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
   const { visited } = useProgress()
@@ -106,8 +111,17 @@ export default function Sidebar() {
         .filter(s => s.items.length > 0)
     : sections
 
+  const handleNav = () => { onClose?.() }
+
   return (
-    <aside className="w-60 shrink-0 flex flex-col h-full border-r border-border-subtle dark:border-border-subtle border-gray-200 bg-white dark:bg-surface-1">
+    <aside className={`
+      fixed inset-y-0 left-0 z-30 w-60 flex flex-col h-full
+      border-r border-border-subtle dark:border-border-subtle border-gray-200
+      bg-white dark:bg-surface-1
+      transition-transform duration-200
+      ${open ? 'translate-x-0' : '-translate-x-full'}
+      md:relative md:translate-x-0 md:z-auto md:shrink-0
+    `}>
       {/* Logo */}
       <div className="px-5 py-5 border-b border-border-subtle dark:border-border-subtle border-gray-200">
         <button onClick={() => navigate('/')} className="text-left w-full">
@@ -144,6 +158,7 @@ export default function Sidebar() {
                   <NavLink
                     to={item.path}
                     end={item.path === '/'}
+                    onClick={handleNav}
                     className={({ isActive }) =>
                       `block px-3 py-1.5 rounded-md text-sm transition-colors ${
                         isActive
