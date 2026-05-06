@@ -1,5 +1,7 @@
 import ContentPage from '../../components/ContentPage'
 import CodeBlock from '../../components/CodeBlock'
+import Quiz from '../../components/Quiz'
+import PageNote from '../../components/PageNote'
 
 export default function Guvenlik() {
   return (
@@ -128,6 +130,29 @@ docker run --rm -it \\
     ]
   }
 }`} />
+
+      <div className="rounded-xl border border-gold-200 dark:border-gold-400/20 bg-gold-50/50 dark:bg-gold-900/5 p-5 mt-6">
+        <p className="text-xs font-mono font-semibold text-gold-600 dark:text-gold-400 mb-2 uppercase tracking-widest">altın kural</p>
+        <p className="text-sm text-gray-600 dark:text-ink-muted">
+          En az ayrıcalık ilkesi: Claude Code'a sadece o görev için gereken araçlara izin ver.
+          Bir özellik geliştiriyorsan <code className="font-mono text-xs text-indigo-600 dark:text-gold-400">WebFetch</code>'i engelle;
+          bir rapor üretiyorsan <code className="font-mono text-xs text-indigo-600 dark:text-gold-400">Write</code>'ı engelle.
+        </p>
+      </div>
+
+      <Quiz
+        question="Claude Code'da API anahtarını güvenli saklamak için hangi yöntem doğrudur?"
+        options={[
+          { label: 'A', text: 'CLAUDE.md dosyasına yaz, Claude otomatik okur' },
+          { label: 'B', text: 'Shell history\'e export komutuyla ekle' },
+          { label: 'C', text: '.env dosyasında sakla, .gitignore\'a ekle, shell profiline source et' },
+          { label: 'D', text: 'settings.json içindeki env alanına yaz' },
+        ]}
+        correct="C"
+        explanation=".env dosyası git'e eklenmez (.gitignore), shell profiline (zshrc/bashrc) source edilerek ortam değişkeni olarak yüklenir. CLAUDE.md ve settings.json git'e girebileceğinden anahtarları asla bu dosyalara yazma."
+      />
+
+      <PageNote />
     </ContentPage>
   )
 }

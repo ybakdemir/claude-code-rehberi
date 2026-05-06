@@ -65,18 +65,29 @@ Her içerik sayfası şu yapıyı izler:
 4. **Tüm mevcut sayfalar genişletildi** (Seviye 0–3, 8 sayfa) + Quiz/PageNote eklendi
 5. **"Uygulamaya Koy" bölümü tamamlandı** — `GitEntegrasyonu.tsx`, `CanliKontrol.tsx`, `Deploy.tsx`, `Claudeignore.tsx`
 
-### Oturum 2 (Notion Entegrasyonu — 7 Madde)
+### Oturum 2 (Notion Entegrasyonu + Deploy)
 6. **Madde 2** — Tüm 6 seviyenin ilk sayfasına "Bu Seviyenin Tuzağı" kırmızı kutusu eklendi
 7. **Madde 3** — Cheatsheet'e "Maliyet & Token Optimizasyonu" kategorisi eklendi
 8. **Madde 4** — Cheatsheet'e "Git & Versiyon Kontrolü" kategorisi eklendi
 9. **Madde 5** — TemelKomutlar'a `--dangerously-skip-permissions` uyarı bölümü eklendi
 10. **Madde 6** — "Deploy & Para Kazanma" bölümü oluşturuldu: `Ajansi.tsx`, `Saas.tsx`, `Lansman.tsx`
 11. **Madde 7** — Home sayfasına dönen motivasyon sözleri (6 söz, 8sn interval, dot nav)
+12. **GitHub** — `https://github.com/ybakdemir/claude-code-rehberi` reposu oluşturuldu, ilk commit atıldı
+13. **Vercel** — `https://claude-code-rehberi.vercel.app` adresine deploy edildi, site canlıda ve çalışıyor
+
+### Oturum 3 (Tutarlılık Denetimi)
+14. **Hooks.tsx** — Quiz, PageNote, altın kural kutusu eklendi; renk karışıklıkları (amber/gold) giderildi
+15. **Guvenlik.tsx** — Quiz, PageNote, altın kural kutusu eklendi
 
 ---
 
 ## Bir Sonraki Oturumda Yapılacaklar
 
-- [ ] **Tutarlılık denetimi** — `Hooks.tsx` ve `Guvenlik.tsx` eski şablonda, Quiz + PageNote + altın kural kutusu eksik olabilir
-- [ ] **Araçlar sayfaları** — `PromptOlusturucu.tsx`, `ClaudeMdSablonlari.tsx` içerik boş, doldurulmalı
-- [ ] **Deploy sayfası** — Netlify ve Railway alternatifleri eklenebilir
+### Öncelikli
+- [x] **Tutarlılık denetimi** — `Hooks.tsx` ve `Guvenlik.tsx` Quiz, PageNote, altın kural kutusu eklendi
+- [ ] **Araçlar sayfaları** — `PromptOlusturucu.tsx` ve `ClaudeMdSablonlari.tsx` içeriksiz; gerçek içerikle doldurulmalı
+
+### İkincil
+- [ ] **Deploy sayfası** — Vercel'e ek olarak Netlify ve Railway alternatifleri eklenebilir
+- [ ] **GitHub Actions bağlantısı** — Vercel GitHub entegrasyonu uyarısı aldık, düzeltilebilir (`vercel link --repo` ile)
+- [ ] **Cheatsheet** — "Deploy & Para Kazanma" bölümüne özel komut/ipucu eklenebilir

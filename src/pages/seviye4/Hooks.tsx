@@ -1,5 +1,7 @@
 import ContentPage from '../../components/ContentPage'
 import CodeBlock from '../../components/CodeBlock'
+import Quiz from '../../components/Quiz'
+import PageNote from '../../components/PageNote'
 
 export default function Hooks() {
   return (
@@ -144,14 +146,28 @@ fi`} />
   }
 }`} />
 
-      <div className="rounded-xl border border-gold-200 dark:border-gold-400/20 border-amber-200 bg-gold-50/50 dark:bg-gold-900/5 bg-amber-50 p-5 mt-6">
-        <p className="text-xs font-mono font-semibold text-gold-600 dark:text-gold-400 text-amber-700 mb-2 uppercase tracking-widest">ipucu</p>
+      <div className="rounded-xl border border-gold-200 dark:border-gold-400/20 bg-gold-50/50 dark:bg-gold-900/5 p-5 mt-6">
+        <p className="text-xs font-mono font-semibold text-gold-600 dark:text-gold-400 mb-2 uppercase tracking-widest">altın kural</p>
         <p className="text-sm text-gray-600 dark:text-ink-muted">
           Hook komutları Claude'un çıktısını görmez — sadece çıkış koduna bakar.
           Hata ayıklamak için çıktıyı bir log dosyasına yönlendir:
           <code className="font-mono text-xs block mt-1 text-indigo-600 dark:text-gold-400">{"command >> ~/.claude/hook.log 2>&1"}</code>
         </p>
       </div>
+
+      <Quiz
+        question="PreToolUse hook'u hangi durumda Claude'un bir araç çağrısını iptal etmesine neden olur?"
+        options={[
+          { label: 'A', text: 'Hook komutu herhangi bir çıktı ürettiğinde' },
+          { label: 'B', text: 'Hook komutu 0 dışında bir çıkış kodu döndürdüğünde' },
+          { label: 'C', text: 'Hook komutu 5 saniyeden uzun sürdüğünde' },
+          { label: 'D', text: 'matcher alanı boş bırakıldığında' },
+        ]}
+        correct="B"
+        explanation="PreToolUse hook'unda çalıştırılan komut 0 dışında bir çıkış kodu (exit code) döndürürse Claude o araç çağrısını iptal eder. Bu sayede tehlikeli komutları ya da uygunsuz işlemleri engelleyebilirsin."
+      />
+
+      <PageNote />
     </ContentPage>
   )
 }
