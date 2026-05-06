@@ -75,9 +75,12 @@ Her içerik sayfası şu yapıyı izler:
 12. **GitHub** — `https://github.com/ybakdemir/claude-code-rehberi` reposu oluşturuldu, ilk commit atıldı
 13. **Vercel** — `https://claude-code-rehberi.vercel.app` adresine deploy edildi, site canlıda ve çalışıyor
 
-### Oturum 3 (Tutarlılık Denetimi)
+### Oturum 3 (Tutarlılık Denetimi + Mobil + Bonus)
 14. **Hooks.tsx** — Quiz, PageNote, altın kural kutusu eklendi; renk karışıklıkları (amber/gold) giderildi
 15. **Guvenlik.tsx** — Quiz, PageNote, altın kural kutusu eklendi
+16. **Mobil uyumluluk** — Hamburger menü + sidebar drawer, bottom nav (hiyerarşik, 5 sekme), collapsible sidebar bölümleri
+17. **Bonus Bilgiler sayfası** — `/bonus` route, 12 accordion başlık, altın kural kutulu
+18. **CLAUDE.md** — Yazım üslubu kuralları, Bonus Bilgiler içeriği, sıradaki iyileştirmeler listesi eklendi
 
 ---
 
@@ -85,7 +88,9 @@ Her içerik sayfası şu yapıyı izler:
 
 ### Öncelikli
 - [x] **Tutarlılık denetimi** — `Hooks.tsx` ve `Guvenlik.tsx` Quiz, PageNote, altın kural kutusu eklendi
-- [ ] **Araçlar sayfaları** — `PromptOlusturucu.tsx` ve `ClaudeMdSablonlari.tsx` içeriksiz; gerçek içerikle doldurulmalı
+- [x] **Mobil uyumluluk** — Hamburger, sidebar drawer, bottom nav, collapsible bölümler
+- [x] **Bonus Bilgiler sayfası** — `/bonus` route, accordion bileşeni, 12 başlık
+- [x] **Araçlar sayfaları** — `PromptOlusturucu.tsx` ve `ClaudeMdSablonlari.tsx` içerik dolu (önceki oturumdan)
 
 ### İkincil
 - [ ] **Deploy sayfası** — Vercel'e ek olarak Netlify ve Railway alternatifleri eklenebilir
