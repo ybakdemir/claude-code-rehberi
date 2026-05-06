@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Start-Process \"npm\" -ArgumentList \"run\",\"dev\",\"--\",\"--port\",\"5173\" -NoNewWindow -PassThru)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(curl -s http://localhost:5174/src/index.css)",
+      "Bash(curl -s http://localhost:5174)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
