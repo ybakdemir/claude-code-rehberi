@@ -95,6 +95,12 @@ const sections: NavSection[] = [
       { label: 'Notlarım', path: '/araclar/notlar' },
     ],
   },
+  {
+    title: 'Ekstra',
+    items: [
+      { label: 'Bonus Bilgiler', path: '/bonus' },
+    ],
+  },
 ]
 
 const totalPages = sections.flatMap(s => s.items).length

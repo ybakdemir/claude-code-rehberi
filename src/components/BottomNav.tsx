@@ -119,6 +119,7 @@ const tabs: Tab[] = [
         { label: 'Prompt Oluşturucu', path: '/araclar/prompt-olusturucu' },
         { label: 'CLAUDE.md Şablonları', path: '/araclar/claude-md-sablonlari' },
         { label: 'Notlarım', path: '/araclar/notlar' },
+        { label: 'Bonus Bilgiler', path: '/bonus' },
       ]},
     ],
   },

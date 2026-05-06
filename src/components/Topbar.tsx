@@ -30,6 +30,7 @@ const breadcrumbMap: Record<string, string[]> = {
   '/araclar/prompt-olusturucu': ['Araçlar', 'Prompt Oluşturucu'],
   '/araclar/claude-md-sablonlari': ['Araçlar', 'CLAUDE.md Şablonları'],
   '/araclar/notlar': ['Araçlar', 'Notlarım'],
+  '/bonus': ['Bonus Bilgiler'],
 }
 
 interface TopbarProps {

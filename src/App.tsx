@@ -7,6 +7,7 @@ import Cheatsheet from './pages/Cheatsheet'
 import PromptOlusturucu from './pages/araclar/PromptOlusturucu'
 import ClaudeMdSablonlari from './pages/araclar/ClaudeMdSablonlari'
 import Notlar from './pages/araclar/Notlar'
+import BonusBilgiler from './pages/BonusBilgiler'
 
 // Seviye 0
 import ApiNedir from './pages/seviye0/ApiNedir'
@@ -97,6 +98,7 @@ export default function App() {
               <Route path="araclar/prompt-olusturucu" element={<PromptOlusturucu />} />
               <Route path="araclar/claude-md-sablonlari" element={<ClaudeMdSablonlari />} />
               <Route path="araclar/notlar" element={<Notlar />} />
+              <Route path="bonus" element={<BonusBilgiler />} />
             </Route>
           </Routes>
         </BrowserRouter>
